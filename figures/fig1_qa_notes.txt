@@ -1,0 +1,28 @@
+Core conclusion:
+Dose and exposure time jointly intensify the simulated cell response, with declining viability and increased marker/cytokine readouts.
+
+Figure archetype:
+Quantitative grid with one hero trend panel and two supporting endpoint/overview panels.
+
+Backend:
+Python only; matplotlib generated all previews and exports.
+
+Final size:
+Double-column manuscript figure, 183 mm x 118 mm.
+
+Panel map:
+a: Viability over time, mean +/- SEM, n = 12 per group-time point.
+b: Endpoint marker expression at 72 h with individual observations, mean +/- SEM, n = 12 per group.
+c: Mean cytokine release heatmap across dose and time.
+
+Statistics:
+Panel b shows Welch two-sided t-test, HighDose vs Control at 72 h: P < 0.001.
+Biological repeat proxy: batch; technical repeat proxy: replicate within batch in the simulated dataset.
+
+Source data:
+Raw source CSV: outputs/simulated_cell_response_data.csv
+Figure source summary: figures/fig1_source_summary.csv
+
+Reviewer risk:
+The dataset is simulated and should be labelled as such in any manuscript or presentation.
+The single displayed P value is illustrative and not a substitute for a pre-specified analysis plan.

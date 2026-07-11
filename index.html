@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="知衡 AI 阅卷台：按评分点自动判卷、给出证据，并将低置信度答案交给教师复核。" />
+    <title>知衡 · AI 阅卷台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#" aria-label="知衡 AI 阅卷台首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>知衡</strong><small>AI 阅卷台</small></span>
+        </a>
+
+        <nav class="side-nav">
+          <p>工作台</p>
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>阅卷概览</button>
+          <button class="nav-item" data-view="grading"><span class="nav-icon">✦</span>智能阅卷<span class="nav-count">3</span></button>
+          <button class="nav-item" data-view="review"><span class="nav-icon">✓</span>人工复核<span class="nav-count warn">12</span></button>
+          <p>教学管理</p>
+          <button class="nav-item" data-view="papers"><span class="nav-icon">▤</span>试卷中心</button>
+          <button class="nav-item" data-view="students"><span class="nav-icon">♙</span>学生与班级</button>
+          <button class="nav-item" data-view="analytics"><span class="nav-icon">⌁</span>学情分析</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item"><span class="nav-icon">?</span>使用帮助</button>
+          <button class="nav-item"><span class="nav-icon">⚙</span>系统设置</button>
+          <div class="teacher-card">
+            <div class="avatar">林</div>
+            <div><strong>林老师</strong><small>高一生物组</small></div>
+            <button aria-label="账户菜单">⋯</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="mobile-menu" aria-label="打开导航">☰</button>
+          <div class="breadcrumb"><span>阅卷工作台</span><b>/</b><strong>期中考试 · 高一生物</strong></div>
+          <div class="top-actions">
+            <button class="icon-button" aria-label="消息通知">♢<span></span></button>
+            <button class="ghost-button" id="exportButton">导出成绩</button>
+            <button class="primary-button" id="newTaskButton"><b>＋</b> 新建阅卷</button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <section class="welcome">
+            <div>
+              <div class="eyebrow"><span></span> AI GRADING CONSOLE</div>
+              <h1>下午好，林老师</h1>
+              <p>本次考试已完成 <strong>86%</strong>，还有 12 份答卷需要您复核。</p>
+            </div>
+            <div class="exam-switcher">
+              <span>当前考试</span>
+              <button>2026 春季期中考试 · 高一生物 <b>⌄</b></button>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="阅卷统计">
+            <article class="stat-card dark">
+              <div class="stat-top"><span>阅卷进度</span><small>实时</small></div>
+              <div class="stat-value">86<em>%</em></div>
+              <div class="progress"><i style="width:86%"></i></div>
+              <p>已完成 128 / 148 份</p>
+              <div class="corner-mark">86</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>平均分</span><small class="up">↗ 2.4</small></div>
+              <div class="stat-value">78.6<em>分</em></div>
+              <p>较上次考试有所提升</p>
+              <div class="spark-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>待人工复核</span><small class="alert-dot">需关注</small></div>
+              <div class="stat-value amber">12<em>份</em></div>
+              <p>8 份低置信度 · 4 份分数异常</p>
+              <button class="text-link" data-open-review>立即处理 →</button>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>AI 评分一致率</span><small>双次校验</small></div>
+              <div class="stat-value">96.8<em>%</em></div>
+              <p>与教师抽检结果高度一致</p>
+              <div class="ring"><span>✓</span></div>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="panel grading-panel">
+              <header class="panel-header">
+                <div><span class="section-index">01</span><h2>阅卷任务</h2></div>
+                <div class="segmented" role="tablist">
+                  <button class="active" data-filter="all">全部</button>
+                  <button data-filter="running">进行中</button>
+                  <button data-filter="review">待复核</button>
+                </div>
+              </header>
+
+              <div class="task-list">
+                <button class="task-row selected" data-status="running" data-task="bio">
+                  <div class="subject-icon bio">生</div>
+                  <div class="task-info"><strong>高一生物 · 期中考试</strong><span>148 份答卷 · 25 道题</span></div>
+                  <div class="task-status"><span class="status running">正在阅卷</span><small>86%</small></div>
+                  <div class="mini-progress"><i style="width:86%"></i></div>
+                  <span class="chevron">›</span>
+                </button>
+                <button class="task-row" data-status="review" data-task="chinese">
+                  <div class="subject-icon chinese">语</div>
+                  <div class="task-info"><strong>高一语文 · 单元测验</strong><span>145 份答卷 · 18 道题</span></div>
+                  <div class="task-status"><span class="status review">待复核</span><small>100%</small></div>
+                  <div class="mini-progress"><i style="width:100%"></i></div>
+                  <span class="chevron">›</span>
+                </button>
+                <button class="task-row" data-status="done" data-task="chemistry">
+                  <div class="subject-icon chemistry">化</div>
+                  <div class="task-info"><strong>高一化学 · 周测 08</strong><span>146 份答卷 · 20 道题</span></div>
+                  <div class="task-status"><span class="status done">已完成</span><small>100%</small></div>
+                  <div class="mini-progress"><i style="width:100%"></i></div>
+                  <span class="chevron">›</span>
+                </button>
+              </div>
+              <footer class="panel-footer"><button id="allTasksButton">查看全部阅卷任务 <span>→</span></button></footer>
+            </article>
+
+            <article class="panel review-panel">
+              <header class="panel-header">
+                <div><span class="section-index amber-text">02</span><h2>优先复核</h2></div>
+                <span class="queue-count">12 IN QUEUE</span>
+              </header>
+              <div class="review-list">
+                <button class="review-item" data-student="陈思远" data-score="6" data-confidence="62">
+                  <div class="student-avatar">陈</div><div><strong>陈思远</strong><span>第 19 题 · 简答题</span></div>
+                  <div class="confidence"><span>置信度</span><strong>62%</strong></div><span class="severity high"></span>
+                </button>
+                <button class="review-item" data-student="张雨桐" data-score="10" data-confidence="68">
+                  <div class="student-avatar">张</div><div><strong>张雨桐</strong><span>第 22 题 · 实验分析</span></div>
+                  <div class="confidence"><span>置信度</span><strong>68%</strong></div><span class="severity high"></span>
+                </button>
+                <button class="review-item" data-student="周子墨" data-score="4" data-confidence="74">
+                  <div class="student-avatar">周</div><div><strong>周子墨</strong><span>第 16 题 · 填空题</span></div>
+                  <div class="confidence"><span>置信度</span><strong>74%</strong></div><span class="severity mid"></span>
+                </button>
+                <button class="review-item" data-student="王一诺" data-score="8" data-confidence="76">
+                  <div class="student-avatar">王</div><div><strong>王一诺</strong><span>第 24 题 · 综合题</span></div>
+                  <div class="confidence"><span>置信度</span><strong>76%</strong></div><span class="severity mid"></span>
+                </button>
+              </div>
+              <footer class="panel-footer warning"><button data-open-review>进入复核队列 <span>→</span></button></footer>
+            </article>
+          </section>
+
+          <section class="insights panel">
+            <header class="panel-header">
+              <div><span class="section-index">03</span><h2>本次学情速览</h2></div>
+              <button class="ghost-button small">查看完整分析</button>
+            </header>
+            <div class="insight-grid">
+              <div class="score-chart">
+                <div class="chart-title"><span>分数分布</span><small>班级共 148 人</small></div>
+                <div class="bars">
+                  <div><i style="height:18%"></i><span>&lt;60</span></div><div><i style="height:38%"></i><span>60–69</span></div><div><i style="height:66%"></i><span>70–79</span></div><div><i class="accent" style="height:100%"></i><span>80–89</span></div><div><i style="height:52%"></i><span>90–100</span></div>
+                </div>
+              </div>
+              <div class="knowledge-list">
+                <div class="chart-title"><span>薄弱知识点</span><small>按错误率排序</small></div>
+                <div class="knowledge-item"><div><span>01</span><strong>光合作用影响因素</strong></div><b>错误率 42%</b><i><em style="width:42%"></em></i></div>
+                <div class="knowledge-item"><div><span>02</span><strong>遗传图解与概率</strong></div><b>错误率 36%</b><i><em style="width:36%"></em></i></div>
+                <div class="knowledge-item"><div><span>03</span><strong>实验变量控制</strong></div><b>错误率 29%</b><i><em style="width:29%"></em></i></div>
+              </div>
+              <div class="ai-note">
+                <span class="ai-badge">AI</span><h3>教学建议</h3>
+                <p>第 19、22 题失分集中，学生对“单一变量原则”的表述不够完整。建议结合本次典型答案进行 15 分钟针对性讲评。</p>
+                <button>生成讲评方案 <span>↗</span></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="upload-modal" id="uploadModal">
+      <form id="uploadForm">
+        <button class="modal-close" type="button" id="closeUpload" aria-label="关闭">×</button>
+        <div class="upload-head">
+          <div class="eyebrow"><span></span> NEW GRADING TASK</div>
+          <h2>新建阅卷任务</h2>
+          <p>上传试卷与评分依据，系统将自动解析文件并创建阅卷任务。</p>
+        </div>
+
+        <div class="upload-steps" aria-label="上传步骤">
+          <span class="active"><b>1</b>考试信息</span><i></i><span><b>2</b>上传材料</span><i></i><span><b>3</b>确认创建</span>
+        </div>
+
+        <section class="upload-page active" data-step="1">
+          <div class="form-grid">
+            <label class="full">考试名称<input name="exam_name" required placeholder="例如：2026 春季期中考试" /></label>
+            <label>学科<select name="subject" required><option value="">请选择</option><option>生物</option><option>语文</option><option>数学</option><option>英语</option><option>物理</option><option>化学</option></select></label>
+            <label>班级<input name="class_name" required placeholder="例如：高一（3）班" /></label>
+            <label>总分<input name="total_score" type="number" min="1" value="100" required /></label>
+            <label>复核阈值<select name="review_threshold"><option value="0.7">置信度低于 70%</option><option value="0.8">置信度低于 80%</option><option value="0.9">置信度低于 90%</option></select></label>
+          </div>
+        </section>
+
+        <section class="upload-page" data-step="2">
+          <div class="file-field required-file" data-field="paper">
+            <input type="file" id="paperFile" name="paper" accept=".pdf,.docx,.txt" required />
+            <label for="paperFile"><span class="file-icon">▤</span><strong>标准试卷</strong><small>PDF、DOCX 或 TXT，最大 20 MB</small><em>选择文件</em></label>
+          </div>
+          <div class="file-field required-file" data-field="answer_key">
+            <input type="file" id="answerFile" name="answer_key" accept=".pdf,.docx,.txt,.json" required />
+            <label for="answerFile"><span class="file-icon">✓</span><strong>参考答案与评分标准</strong><small>建议包含题号、答案、分值与评分点</small><em>选择文件</em></label>
+          </div>
+          <div class="file-field wide required-file" data-field="student_papers">
+            <input type="file" id="studentFiles" name="student_papers" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png" multiple required />
+            <label for="studentFiles"><span class="file-icon">⇧</span><strong>学生答卷</strong><small>可一次选择多个文件；图片将保存并等待 OCR</small><em>批量选择</em></label>
+          </div>
+          <div class="upload-note"><b>解析说明</b><span>DOCX、TXT 将直接提取文字；文本型 PDF 可初步提取；扫描 PDF 与图片需要后续接入 OCR。</span></div>
+        </section>
+
+        <section class="upload-page" data-step="3">
+          <div class="confirm-card">
+            <div><span>考试</span><strong id="confirmExam">—</strong></div>
+            <div><span>学科与班级</span><strong id="confirmClass">—</strong></div>
+            <div><span>标准试卷</span><strong id="confirmPaper">—</strong></div>
+            <div><span>评分依据</span><strong id="confirmAnswer">—</strong></div>
+            <div><span>学生答卷</span><strong id="confirmStudents">—</strong></div>
+          </div>
+          <label class="consent"><input type="checkbox" id="confirmConsent" required /><span>我已确认文件内容和考试信息无误。上传的学生数据仅用于本次阅卷。</span></label>
+        </section>
+
+        <div class="upload-progress" hidden><div><i></i></div><span>正在上传并解析文件…</span></div>
+        <div class="upload-actions"><button type="button" class="ghost-button" id="uploadBack" hidden>上一步</button><button type="button" class="primary-button" id="uploadNext">下一步</button><button type="submit" class="primary-button" id="uploadSubmit" hidden>创建并开始解析</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="gradingModal">
+      <form method="dialog">
+        <button class="modal-close" value="cancel" aria-label="关闭">×</button>
+        <div class="modal-head"><span class="eyebrow"><i></i> HUMAN REVIEW</span><h2><span id="modalStudent">陈思远</span> · 第 19 题</h2><p>AI 已按评分点完成初判，请确认得分证据。</p></div>
+        <div class="answer-card"><span>学生作答</span><p>在其他条件相同的情况下，改变光照强度，观察氧气释放量。需要保持温度不变，多次实验取平均值。</p></div>
+        <div class="rubric-list">
+          <label><input type="checkbox" checked /><span><strong>明确自变量为光照强度</strong><small>证据：“改变光照强度”</small></span><b>2 / 2</b></label>
+          <label><input type="checkbox" checked /><span><strong>明确因变量为氧气释放量</strong><small>证据：“观察氧气释放量”</small></span><b>2 / 2</b></label>
+          <label><input type="checkbox" checked /><span><strong>控制无关变量</strong><small>仅提及温度，未说明 CO₂ 浓度</small></span><b>1 / 2</b></label>
+          <label><input type="checkbox" /><span><strong>设置对照组</strong><small>答案中未找到明确证据</small></span><b>0 / 2</b></label>
+          <label><input type="checkbox" checked /><span><strong>重复实验并取平均值</strong><small>证据：“多次实验取平均值”</small></span><b>1 / 2</b></label>
+        </div>
+        <div class="modal-score"><div><span>AI 建议得分</span><strong><b id="modalScore">6</b> / 10</strong></div><div><span>模型置信度</span><strong class="amber-text"><b id="modalConfidence">62</b>%</strong></div><label>教师确认分数 <input id="teacherScore" type="number" min="0" max="10" value="6" /></label></div>
+        <div class="modal-actions"><button value="cancel" class="ghost-button">暂不处理</button><button value="confirm" class="primary-button" id="confirmReview">确认并提交</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
